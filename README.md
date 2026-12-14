@@ -32,6 +32,16 @@ npm run preview         # sirve el build (con service worker)
 | `/notas`, `/notas/nueva`, `/notas/:id` | Notas del doctor |
 | `/ajustes` | Tamaño de letra, avisos, calendario, respaldo, instalar |
 
-## Para hospedarla
+## Publicación (GitHub Pages)
 
-Al ser estática, sirve cualquier hosting con HTTPS (Netlify, Vercel, Cloudflare Pages, GitHub Pages) configurando el fallback de rutas a `index.html`. HTTPS es obligatorio para el service worker y las notificaciones.
+En vivo: **https://pakofdez.github.io/mis-medicinas/**
+
+Para publicar cambios:
+
+```bash
+npm test && npm run deploy
+```
+
+`scripts/deploy.sh` compila con `BASE_PATH=/mis-medicinas/` y sube `dist/` a la rama `gh-pages`. La app instalada se actualiza sola la próxima vez que se abre.
+
+> No cambies el nombre del repositorio ni la dirección: los datos de cada usuario se guardan por dirección en su teléfono y se perderían.
