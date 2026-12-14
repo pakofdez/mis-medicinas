@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens del design system "Mis Medicinas".
+ * Origen: design-system/mis-medicinas/MASTER.md (UI UX Pro Max) + overrides para mayores de 60.
+ */
+@theme {
+  --color-primary: #0369a1;
+  --color-primary-hover: #075985;
+  --color-primary-soft: #e0f2fe;
+  --color-on-primary: #ffffff;
+
+  --color-surface: #f0f9ff;
+  --color-card: #ffffff;
+  --color-fg: #0f172a;
+  --color-muted-fg: #475569;
+  --color-line: #cbd5e1;
+  --color-line-strong: #64748b;
+
+  --color-success: #15803d;
+  --color-success-soft: #dcfce7;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3c7;
+  --color-danger: #b91c1c;
+  --color-danger-hover: #991b1b;
+  --color-danger-soft: #fee2e2;
+
+  --font-heading: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Tamaño de letra base: 20px. Todo el layout usa rem, así que escala completo. */
+html {
+  font-size: 125%;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-text-size='grande'] {
+  font-size: 137.5%;
+}
+html[data-text-size='muy-grande'] {
+  font-size: 150%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* Foco siempre visible para teclado / lectores de pantalla */
+/* (los títulos que reciben foco programático al cambiar de pantalla usan tabindex=-1 y no se marcan) */
+:focus-visible:not([tabindex='-1']) {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+dialog::backdrop {
+  background: rgb(15 23 42 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
